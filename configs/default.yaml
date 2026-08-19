@@ -1,0 +1,9 @@
+defaults:
+  - model: default
+  - training: default
+  - data: default
+
+device: cuda
+seed: 42
+output_dir: checkpoints
+log_dir: logs

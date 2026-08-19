@@ -1,0 +1,6 @@
+latent_dim: 256
+hidden_dim: 512
+num_frequencies: 6
+num_layers: 6
+skip_connection_at: 3
+activation: relu  # or siren

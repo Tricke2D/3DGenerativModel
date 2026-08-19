@@ -1,0 +1,33 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:15
+    container_name: shape3d_postgres
+    environment:
+      POSTGRES_USER: shape3d
+      POSTGRES_PASSWORD: shape3d_dev_password
+      POSTGRES_DB: shape3d_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - shape3d_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shape3d"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: shape3d_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  shape3d_pgdata:
