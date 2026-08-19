@@ -1,7 +1,0 @@
-cache_dir: data/cache
-points_per_batch: 8192
-train_split: 0.8
-categories:
-  - chair
-  - car
-  - airplane
