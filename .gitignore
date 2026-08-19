@@ -2,3 +2,7 @@ data/
 checkpoints/
 *.pt
 *.npz
+data/
+checkpoints/
+*.pt
+*.npz
