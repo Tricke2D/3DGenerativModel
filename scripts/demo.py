@@ -86,7 +86,7 @@ def serve_viewer():
     CORS(app)
 
     print("📁 Loading model...")
-    checkpoint = torch.load('checkpoints/improved/best_model_improved.pt', map_location='cpu')
+    checkpoint = torch.load('checkpoints/best_model_balanced.pt', map_location='cpu')
 
     model = OccupancyAutoDecoder(
         latent_dim=256,

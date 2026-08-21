@@ -10,7 +10,7 @@ from shape_gen.db.session import get_session
 from shape_gen.db.shape_repository import ShapeRepository
 
 # Konfigurasi
-RAW_DATASET_DIR = Path("data/raw/ModelNet40")
+RAW_DATASET_DIR = Path("data/raw/ModelNet40/ModelNet40")
 NORMALIZED_DIR = Path("data/normalized")
 CATEGORIES = ["chair", "car"]
 
