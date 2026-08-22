@@ -422,45 +422,45 @@ environment:
 
 ```
 3d-generative-shape-model/
-├── src/shape_gen/              # Main package
-│   ├── data/                   # Dataset, point sampling, occupancy labeling
+├── src/shape_gen/                        # Main package
+│   ├── data/                             # Dataset, point sampling, occupancy labeling
 │   │   ├── point_sampler.py
 │   │   ├── occupancy_labeler.py
 │   │   ├── occupancy_dataset.py
 │   │   └── balanced_occupancy_dataset_v2.py
-│   ├── networks/               # Model architectures
-│   │   ├── occupancy_network.py      # Auto-decoder
-│   │   ├── shape_latent_vae.py       # VAE
-│   │   └── positional_encoding.py    # Fourier encoding
-│   ├── rendering/              # Grid evaluation, marching cubes
+│   ├── networks/                         # Model architectures
+│   │   ├── occupancy_network.py          # Auto-decoder
+│   │   ├── shape_latent_vae.py           # VAE
+│   │   └── positional_encoding.py        # Fourier encoding
+│   ├── rendering/                        # Grid evaluation, marching cubes
 │   │   ├── grid_evaluator.py
 │   │   ├── marching_cubes_converter.py
 │   │   └── shape_generation_pipeline.py
-│   ├── training/               # Training loops
+│   ├── training/                         # Training loops
 │   │   ├── auto_decoder_trainer.py
 │   │   ├── vae_trainer.py
 │   │   └── ema.py
-│   ├── db/                     # Database models & repositories
+│   ├── db/                               # Database models & repositories
 │   │   ├── models.py
 │   │   ├── session.py
 │   │   ├── shape_repository.py
 │   │   └── sampled_point_repository.py
-│   └── utils/                  # Visualization & utilities
+│   └── utils/                            # Visualization & utilities
 │       ├── visualization.py
 │       └── latent_space_visualization.py
 ├── scripts/
-│   ├── demo.py                 # Main demo script
+│   ├── demo.py                           # Main demo script
 │   ├── 02_normalize_meshes.py
 │   ├── 04_sample_and_persist.py
 │   ├── 10_train_shape_vae_v2.py
 │   └── 19_train_full_improved_fixed.py
 ├── web/
-│   ├── index.html              # Three.js viewer
+│   ├── index.html                        # Three.js viewer
 │   ├── viewer.js
-│   └── static/meshes/          # Generated .glb files
-├── checkpoints/                # Trained models
-├── configs/                    # Hydra configs
-├── tests/                      # Unit tests
+│   └── static/meshes/                    # Generated .glb files
+├── checkpoints/                          # Trained models
+├── configs/                              # Hydra configs
+├── tests/                                # Unit tests
 ├── docker-compose.yml
 ├── pyproject.toml
 └── README.md
@@ -611,7 +611,7 @@ MIT License — lihat file LICENSE untuk detail.
 
 ### Author
 
-Dio Alif — GitHub
+Muhamad Syukron Zakka — https://github.com/Tricke2D
 
 ### Repository
 
