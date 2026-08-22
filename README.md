@@ -138,37 +138,37 @@ Pengguna berinteraksi dengan web interface. Frontend (Three.js) menampilkan mesh
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                        DATA PIPELINE (Fase 1)                      │
+│                            DATA PIPELINE                            │
 ├─────────────────────────────────────────────────────────────────────┤
-│  Mesh (.off/.obj) → Normalisasi → Point Sampling → Occupancy Label │
-│  (ModelNet40)       [-1,1]³      50k pts/shape   mesh-to-sdf      │
+│  Mesh (.off/.obj) → Normalisasi → Point Sampling → Occupancy Label  │
+│  (ModelNet40)       [-1,1]³      50k pts/shape   mesh-to-sdf        │
 └─────────────────────────────────────────────────────────────────────┘
                                     ↓
 ┌─────────────────────────────────────────────────────────────────────┐
-│                   OCCUPANCY NETWORK (Fase 1)                       │
+│                       OCCUPANCY NETWORK                             │
 ├─────────────────────────────────────────────────────────────────────┤
-│  Input: (xyz_enc, latent)  →  8-layer MLP + skip → logit occupancy │
-│  Latent dim: 256, Hidden: 512, Frequencies: 6                     │
+│  Input: (xyz_enc, latent)  →  8-layer MLP + skip → logit occupancy  │
+│  Latent dim: 256, Hidden: 512, Frequencies: 6                       │
 └─────────────────────────────────────────────────────────────────────┘
                                     ↓
 ┌─────────────────────────────────────────────────────────────────────┐
-│                      VAE GENERATIVE (Fase 2)                       │
+│                         VAE GENERATIVE                              │
 ├─────────────────────────────────────────────────────────────────────┤
-│  Encoder: 3-layer MLP (256→512→512→256)                           │
-│  Decoder: 4-layer MLP (64→256→512→512→256)                        │
-│  Beta-VAE: β=2.0, KL Annealing                                     │
+│  Encoder: 3-layer MLP (256→512→512→256)                             │
+│  Decoder: 4-layer MLP (64→256→512→512→256)                          │
+│  Beta-VAE: β=2.0, KL Annealing                                      │
 └─────────────────────────────────────────────────────────────────────┘
                                     ↓
 ┌─────────────────────────────────────────────────────────────────────┐
-│                   RENDERING PIPELINE (Fase 3)                      │
+│                       RENDERING PIPELINE                            │
 ├─────────────────────────────────────────────────────────────────────┤
-│  VAE sample → Occupancy Grid (48³) → Marching Cubes → Mesh (.glb) │
+│  VAE sample → Occupancy Grid (48³) → Marching Cubes → Mesh (.glb)   │
 └─────────────────────────────────────────────────────────────────────┘
                                     ↓
 ┌─────────────────────────────────────────────────────────────────────┐
-│                      WEB VIEWER (Three.js)                         │
+│                      WEB VIEWER (Three.js)                          │
 ├─────────────────────────────────────────────────────────────────────┤
-│  OrbitControls (rotate/zoom) + GLTF Loader + Generate API          │
+│  OrbitControls (rotate/zoom) + GLTF Loader + Generate API           │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -626,3 +626,18 @@ ModelNet40 — Princeton University
 - PyTorch team for the deep learning framework
 - Trimesh & mesh-to-sdf for 3D processing
 - Three.js for WebGL rendering
+
+## 📦 Download Checkpoint
+
+File checkpoint yang sudah dilatih dapat diunduh dari Google Drive karena ukurannya yang besar.
+
+### Link Download
+
+[**Unduh Checkpoint (Google Drive)**](https://drive.google.com/drive/folders/1Rfv25ML8xg-AzxIsUj9WJTIz4ZfhQcWq?usp=sharing)
+
+### Cara Instalasi
+
+1. Buka link Google Drive di atas.
+2. Download folder `checkpoints` (atau file `best_model_balanced.pt` di dalamnya).
+3. Ekstrak dan pindahkan folder `checkpoints` ke root direktori proyek.
+4. Pastikan struktur folder:
